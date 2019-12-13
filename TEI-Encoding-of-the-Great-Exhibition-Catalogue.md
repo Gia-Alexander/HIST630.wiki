@@ -6,9 +6,15 @@
 
 [`<fileDesc>`](#fileDesc)
 
-[`<encodingDexc>`](#encodingDesc)
+[`<encodingDesc>`](#encodingDesc)
 
 [Coding the Five Introductions](#codeintros)
+
+[`<objectName>`](#objectName)
+
+[`<persName>`](#persName)
+
+[`<placeName>`](#placeName)
 
 [Coding the Offset Markup File](#offset)
 
@@ -130,27 +136,252 @@ The encoding description `<encodingDesc>` provides the double-layered `<taxonomy
 
 # <a name="codeintros"></a>Coding the Five Introductions
 
-text
+Using an XML class declaration, I differentiated each of the five primary content files according to volume and class from the _Great Exhibition Catalogue_, as follows:
+
+```
+ <body>
+         <div type="class" n="3.17">
+            <head type="class"> PAPER, PRINTING, AND BOOKBINDING. </head>
+            <div type="intro">
+               <head type="subTitle"> INTRODUCTION. </head>
+```
+
+In the above example, the code `n="3.17"` indicates that the file encodes Class 17 from the third volume of the _Great Exhibition Catalogue_.
+
+<a name="objectName">`<objectName>`
+
+Although some digital humanists may regard it as "tag abuse," in this project, I use the TEI element `<objectName>` to denote types of objects and link them to their subclasses in the second layer of the taxonomy in each primary content file. Keeping with `GE_17.xml` as an example, I thus mark the following:
+
+```
+<objectName type="Stationery">small articles for fancy purposes</objectName>
+```
+where "Stationery" refers to a subclass in the file taxonomy.
+
+<a name="persName">`<persName>`
+
+Interestingly, across all five primary content files in this encoding project, I have only two persons: the enigmatic "R. E." who signs off as the author of each introduction, and Queen Victoria. I use `xml:id` tags throughout this project, and here stands an example from `GE_23.xml` of how doing so helps me consolidate different references to the same person, in this case the Queen:
+
+```
+the Jewel- case and the <objectName type="Jewellery">Great Diamond</objectName> 
+exhibited by <persName ref="#QueenVictoria">Her Majesty</persName> are 
+instances of this description. </p>
+
+```
+
+Throughout the primary content files coded for this project Victoria is referred to as "Her Majesty," "Her Majesty the Queen," "the Queen," and "Queen Victoria." By using `ref="#QueenVictoria"` to point to my offset markup file, I can direct all of these references to the same and correct person.
+
+<a name="placeName">`<placeName>`
+
+A primary rhetorical purpose behind the Great Exhibition and its catalogue was to promote the breadth and wealth of the British Empire. Likewise, the primary content files contain ample references to locations therein. Most of these are straightforward, direct references, such as the following from`GE_17.xml`:
+
+```
+Considerably more is made in <placeName ref="#England">England</placeName> than in <placeName ref="#Scotland">Scotland</placeName> or <placeName ref="#Ireland" >Ireland</placeName>. 
+```
+
+However, the location of the Great Exhibition itself, London, is often also referred to as the "Metropolis." Similarly to the previous case, an `xml:id` helps to indicate that these are one and the same. Consider the following example, again from `GE_17.xml`:
+
+```
+The localities from whence the articles exhibited have been sent are
+much less restricted than in preceding Classes. Many of the exhibitors appear in
+the capacity of producers of <objectName type="Stationery">small articles for 
+fancy purposes</objectName> ; and as these are
+obviously capable of being made at home, requiring taste and minute skill rather
+than mechanical power for their manufacture, the places from which they have been
+forwarded for exhibition have not the special interest attaching to great
+producing towns or cities, where thousands of machines and operatives are all
+occupied in one department of manufacture. From the <placeName ref="#London">
+metropolis,</placeName> however, where a
+large demand for such articles exists, the great proportion of them are derived.
+<placeName ref="#London">London</placeName> also represents most largely the
+ enormous printing resources of this country. Hut of these, as specimens only of
+single works can appear, but a faint idea can be gained from the examples
+exhibited, In one of the greatest establishments of the <placeName ref="#London"
+ >Metropolis</placeName> twenty <objectName type="Printing">machines</objectName> 
+are constantly occupied, each of which
+is capable of throwing off from 3,000 to 4,000 impressions per hour, and in
+addition a large number of printing <objectName type="Printing">machines</objectName> 
+for fine work are employed. These great printing establishments resemble very closely 
+the large manufactories of
+other districts, only their origination differs with the peculiar nature of the
+manufacture, if the mechanical production of printed books may be so termed. 
+```
 
 # <a name="offset"></a>Coding the Offset Markup for Persons and Places
 
-text
+`GE_Offset.xml` includes lists of persons and places. Some of the places most relevant to the material culture of writing in the Victorian era have pointers to web pages that provide additional information about the specified location's role in the Great Exhibition. For example: 
+
+```
+<listPlace>
+     <place xml:id="London">
+               <placeName>London</placeName>
+               <idno type="URI">https://en.wikipedia.org/wiki/Great_Exhibition</idno>
+            </place>
+</listPlace>
+```
 
 # <a name="makeodd"></a>Coding the ODD File
 
-text
+The main TEI customization I undertook in my `.odd` file for this project involved carefully defining the double-layer taxonomy of classes and subclasses for future coding of entries for each exhibitor who contributed an object related to the material culture of writing. I further created a closed attribute list for the second or sublclass layer of the taxonomy, as follows:
+
+```
+      <elementSpec ident="category" module="header" mode="change">
+        <content>
+          <textNode/>
+          <elementRef key="category"/>
+        </content>
+        <attList>
+          <attDef ident="ref">
+            <valList type="closed">
+              <valItem ident="#Paper">
+                <gloss>PAPER, PRINTING, AND BOOKBINDING</gloss>
+              </valItem>
+              <valItem ident="#Metal">
+                <gloss>WORKS IN PRECIOUS METALS, JEWELLRY, ETC.</gloss>
+              </valItem>
+              <valItem ident="#Glass">
+                <gloss>GLASS</gloss>
+              </valItem>
+              <valItem ident="#Furniture">
+                <gloss> FURNITURE, UPHOLSTERY, PAPER HANGINGS, PAPIER MACHE AND JAPANNED GOODS</gloss>
+              </valItem>
+              <valItem ident="#SmallWares">
+                <gloss>MISCELLANEOUS MANUFACTURES AND SMALL WARES</gloss>
+              </valItem>
+            </valList> 
+            <remarks><p>This project uses taxonomies to categorize classes and subclasses of materials and objects
+              as presented in the Great Exhibition Catalogue.</p></remarks>
+          </attDef>
+        </attList>
+      </elementSpec>
+```
+for the top layer and:
+
+```
+      <elementSpec ident="objectName" module="namesdates" mode="change">
+        <content>
+          <textNode/>
+          <elementRef key="objectName"/>
+        </content>
+        <attList>
+          <attDef ident="type">
+            <valList type="closed">
+              <valItem ident="BulkPaper"></valItem>
+              <valItem ident="Stationery"></valItem>
+              <valItem ident="CardStock"></valItem>
+              <valItem ident="Printing"></valItem>
+              <valItem ident="Communion"></valItem>
+              <valItem ident="PreciousMetals"></valItem>
+              <valItem ident="GeneralDomestic"></valItem>
+              <valItem ident="ElectroPlate"></valItem>
+              <valItem ident="SheffieldPlate"></valItem>
+              <valItem ident="Ormolu"></valItem>
+              <valItem ident="Jewellery"></valItem>
+              <valItem ident="OrnamentsToys"></valItem>
+              <valItem ident="Beads"></valItem>
+              <valItem ident="Curios"></valItem>
+              <valItem ident="Windows"></valItem>
+              <valItem ident="StainedGlass"></valItem>
+              <valItem ident="CastGlass"></valItem>
+              <valItem ident="Bottles"></valItem>
+              <valItem ident="ChemGlass"></valItem>
+              <valItem ident="FlintGlass"></valItem>
+              <valItem ident="OpticalGlass"></valItem>
+              <valItem ident="Decor"></valItem>
+              <valItem ident="Upholstery"></valItem>
+              <valItem ident="wallpaper"></valItem>
+              <valItem ident="PapierMache"></valItem>
+              <valItem ident="Perfume"></valItem>
+              <valItem ident="BoxesCases"></valItem>
+              <valItem ident="FakeFlowers"></valItem>
+              <valItem ident="Candles"></valItem>
+              <valItem ident="Confectionery"></valItem>
+              <valItem ident="Beads"></valItem>
+              <valItem ident="Umbrellas"></valItem>
+              <valItem ident="Fishing"></valItem>
+              <valItem ident="WalkingCanes"></valItem>
+              <valItem ident="MiscSmallWares"></valItem>
+            </valList> 
+            <exemplum xml:lang="en">
+              <p>The <gi>objectName</gi> element is used in this project to pair objects and types of objects
+              mentioned in the text to their corresponding subclasses as set forth in Great Exhibition Catalogue.</p>
+              <eg xml:space="preserve"><![CDATA[ <q>The application of improved <objectName                type="Printing">machinery</objectName> to printing is also of recent
+                  date, and has been attended with results of great moment. </q>]]></eg>
+              <p>As shown above, the <att>type</att> attribute may be used to distinguish the one from the
+                other.</p>
+            </exemplum>
+            <remarks><p>This project uses objectName:type to specify subcategories of object classes in the Great        Exhibition Catalogue.</p></remarks>
+          </attDef>
+        </attList>
+      </elementSpec>
+
+I also included the following examplum for `<objectName>` to clarify my somewhat unconventional use of this tag:
+
+```
+<exemplum xml:lang="en">
+              <p>The <gi>objectName</gi> element is used in this project to pair objects and types of objects
+              mentioned in the text to their corresponding subclasses as set forth in Great Exhibition Catalogue.</p>
+              <eg xml:space="preserve"><![CDATA[ <q>The application of improved <objectName                  type="Printing">machinery</objectName> to printing is also of recent
+                  date, and has been attended with results of great moment. </q>]]></eg>
+              <p>As shown above, the <att>type</att> attribute may be used to distinguish the one from the
+                other.</p>
+            </exemplum>
+```
 
 # <a name="makeschematron"></a>Coding and Testing the Schematron File
 
-test
+So that future encoders of this project and I stay within the bounds of the closed attribute list for `<objectName>` as described above and in the _Great Exhibition Catalogue_ itself, I created Schematron rules to restrict future entries, as follows from `GESchematron.sch`:
+
+```
+ <sch:rule context="tei:teiHeader//tei:catDesc">
+            <sch:report test="tei:gloss">
+                A &lt;catDesc&gt; element in the &lt;taxonomy&gt; may not contain a &lt;gloss&gt; element.
+            </sch:report>
+        </sch:rule>
+                
+        <sch:rule context="tei:header/category">
+            <sch:let name="category" value="//tei:teiHeader/category/xml:id"/>
+            <sch:assert test=". = category">
+                Preferred values: #Paper, #Metal, #Glass, #Furniture, #SmallWares
+            </sch:assert>
+        </sch:rule>
+        
+        <sch:rule context="tei:body/p/objectName">
+            <sch:let name="objectName" value="//tei:body/p/objectName/type"/>
+            <sch:assert test=". = objectName">
+                Preferred values: 
+                BulkPaper, Stationery, CardStock, Printing, 
+                Communion, PreciousMetals. GeneralDomestic, ElectroPlate, SheffieldPlage, Ormolu, Jewellery, OrnamentsToys, Enamel, Curios, 
+                Windows, StainedGlass, CastGlass, Bottles, ChemGlass, FlintGlass, OpticalGlass,
+                Decor, Upholstery, Wallpaper, PapierMache,
+                Perfume, BoxesCases, FakeFlowers, Candles, Confectionery, Beads, Umbrellas, Fishing, WalkingCanes,    MiscSmallWares                
+            </sch:assert>
+        </sch:rule>
+```
+
+I then tested `GESchematron.sch` against `GE_17.xml` by associating the Schematron file with the content file in Oxygen. `GE_17.xml` remained valid after this association. When I attempted to change an instance of `<objectName>` to something not in the closed attribute list, Oxygen rejected the change and unvalidated my code.
 
 # <a name="makerelaxng"></a>Generating and Associating the Schema
 
-text
+I then generated the master schema for this project, `<RebuiltODD.rng>` by transforming the valid `RebuiltODD.odd` using RelaxNG in Oxygen. Next, I pushed the resulting schema from the `out` folder that Oxygen generated to the present repository in GitHub. I then accessed the schema on GitHub, captured the URL of the `RAW` output, and associated that with each of my five primary content files using Oxygen. 
 
 # <a name="discussion"></a>Discussion
 
-text
+I may be disqualifying myself from the most favorable evaluation of my project here, but DH ethics compel me to disclose some uncertainties and problems that remain with the present project at the time of this writing.
+
+First, I was not sure whether I needed to associate the master project schema, `RebuiltODD.rng`, with my offset markup file, `GE_Offset.xml`.
+
+Second, when I originally associated the raw form of `RebuiltODD.rng` with my five content files, they all remained valid across the board. I was at a good stopping place for the evening's work, so I closed Oxygen and shut down my computer. When resuming my work the next day for final upload and evaluation of this work, I noticed that Oxygen had unvalidated all five of my primary content files with the single error of `"Missing Children"` showing in `Problems`. I attempted to figure this problem out by trying to edit my schema file, but quickly began making it worse. The offending code is at the very bottom of `RebuiltODD.rng`, as follows:
+
+```
+  <start>
+      <choice/>
+   </start>
+</grammar>
+```
+
+Oxygen locks on to the `<choice/>` element as missing its children.
+
+Because all of my files had validated the previous evening, and because of the proximity of the code to the end of the schema, I am unsure whether this problem is a minor glitch, or whether I may be missing a large chunk of needed data and just not realize it because of my relatively new and limited understanding of xPath and Schematron. Evaluators may criticize and deduct points accordingly, but I would appreciate an answer to this very frustrating last-minute problem.
 
 # <a name="future"></a>Future Work
 
