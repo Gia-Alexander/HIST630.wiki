@@ -28,7 +28,6 @@ Future work will entail adding encoded items for each of the writing-specific ob
 
 ## Works Cited
 
-“Queen Victoria’s Letters: A Monarch Unveiled—Episode 1.” Uploaded by Videosculptor, 28 Apr. 2016.       
-ww.youtube.com/watch?v=7--sZ_kH0pI.
+“Queen Victoria’s Letters: A Monarch Unveiled—Episode 1.” Uploaded by Videosculptor, 28 Apr. 2016.  www.youtube.com/watch?v=7--sZ_kH0pI.
 
 
