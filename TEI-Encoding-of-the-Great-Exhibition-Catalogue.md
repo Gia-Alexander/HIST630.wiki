@@ -254,7 +254,7 @@ The main TEI customization I undertook in my `.odd` file for this project involv
         </attList>
       </elementSpec>
 ```
-for the top layer and:
+for the top layer and the following for the secondary of subclass layer:
 
 ```
       <elementSpec ident="objectName" module="namesdates" mode="change">
